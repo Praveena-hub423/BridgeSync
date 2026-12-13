@@ -1,0 +1,1312 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BridgeSync - Academia Industry Portal</title>
+
+<link rel="stylesheet" href="css/styles.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    color: #243247;
+}
+
+/* WELCOME PAGE */
+
+#welcomePage {
+    min-height: 100vh;
+    text-align: center;
+}
+
+.welcome-header {
+    background: #172b4d;
+    color: white;
+    padding: 35px 20px;
+}
+
+.welcome-header h1 {
+    margin: 0;
+    font-size: 35px;
+}
+
+.welcome-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+.welcome-container h2 {
+    font-size: 28px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.card {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #2455a4;
+}
+
+.login-button {
+    display: inline-block;
+    margin-top: 45px;
+    padding: 15px 35px;
+    background: #2455a4;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.login-button:hover {
+    background: #172b4d;
+}
+
+/* LOGIN AND REGISTER */
+
+#loginPage {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.login-container {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+}
+
+.login-container h1 {
+    text-align: center;
+    color: #172b4d;
+    font-size: 38px;
+    margin-bottom: 35px;
+}
+
+.login-container p {
+    text-align: center;
+    color: #666;
+    font-size: 20px;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0 20px;
+}
+
+.proceed-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    background: #2455a4;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.auth-mode {
+    width: 50%;
+    margin: 0;
+    background: #dce5f3;
+    color: #172b4d;
+}
+
+.auth-mode.active {
+    background: #2455a4;
+    color: white;
+}
+
+.proceed-button:hover {
+    background: #172b4d;
+    color: white;
+}
+
+.login-container label {
+    display: block;
+    margin-top: 22px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.login-container input {
+    width: 100%;
+    padding: 17px 15px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 17px;
+    outline: none;
+}
+
+.login-container input:focus {
+    border-color: #2455a4;
+}
+
+#authSubmitBtn {
+    margin-top: 30px;
+}
+
+.back-button {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #2455a4;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.form-message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.error-message {
+    color: #d93025;
+}
+
+.success-message {
+    color: #188038;
+}
+
+/* DASHBOARD */
+
+#dashboardPage {
+    display: none;
+}
+
+/* HIDE TOP RIGHT ACTIONS */
+
+#topbarActions {
+    display: none !important;
+}
+
+/* LOGOUT AND PROFILE */
+
+.topbar-user-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: 15px;
+    flex-shrink: 0;
+}
+
+.logout-button {
+    padding: 10px 16px;
+    background: #2455a4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.logout-button:hover {
+    background: #172b4d;
+}
+
+.profile-btn {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 50%;
+    border: none;
+    background: #2455a4;
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-btn:hover {
+    background: #172b4d;
+}
+
+/* PROFILE MODAL */
+
+#profilePage {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.profile-container {
+    background: white;
+    width: 100%;
+    max-width: 480px;
+    padding: 30px;
+    border-radius: 15px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+.profile-container h2 {
+    text-align: center;
+    color: #172b4d;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.profile-container label {
+    display: block;
+    font-weight: bold;
+    margin-top: 17px;
+    color: #243247;
+}
+
+.profile-container input,
+.profile-container select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+    color: #243247;
+}
+
+.profile-container input:focus,
+.profile-container select:focus {
+    border-color: #2455a4;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.profile-actions button {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    background: #2455a4;
+    color: white;
+    font-size: 15px;
+}
+
+.profile-actions button:hover {
+    background: #172b4d;
+}
+
+#profileMessage {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #188038;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 700px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-header h1 {
+        font-size: 26px;
+    }
+
+    .login-container {
+        padding: 25px;
+    }
+
+    .login-container h1 {
+        font-size: 30px;
+    }
+
+    .profile-container {
+        padding: 22px;
+    }
+
+    .topbar-user-actions {
+        gap: 7px;
+        margin-left: 8px;
+    }
+
+    .logout-button {
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+
+    .profile-btn {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+
+<section id="welcomePage">
+
+    <header class="welcome-header">
+        <h1>Welcome to BridgeSync</h1>
+        <p>Connecting Academia with Industry</p>
+    </header>
+
+    <div class="welcome-container">
+
+        <h2>Explore BridgeSync</h2>
+
+        <p>
+            BridgeSync is a platform that connects students,
+            educational institutions and industry partners.
+            It helps students develop professional skills,
+            explore internships and prepare for placements.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Skill Mapping</h3>
+                <p>
+                    Identify your skills and compare them
+                    with current industry requirements.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Internships Nearby</h3>
+                <p>
+                    Discover internship opportunities
+                    and gain practical industry experience.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Placements & Collaboration</h3>
+                <p>
+                    Connect colleges with companies
+                    and explore placement opportunities.
+                </p>
+            </div>
+
+        </div>
+
+        <button class="login-button" onclick="showLogin()">
+            Click Here to Login
+        </button>
+
+    </div>
+</section>
+
+
+<!-- LOGIN AND REGISTER PAGE -->
+
+<section id="loginPage">
+
+    <div class="login-container">
+
+        <h1>BridgeSync</h1>
+
+        <p id="authSubtitle">Login to your account</p>
+
+        <div class="auth-buttons">
+
+            <button type="button"
+                id="loginModeBtn"
+                class="proceed-button auth-mode active"
+                onclick="setAuthMode('login')">
+                Login
+            </button>
+
+            <button type="button"
+                id="registerModeBtn"
+                class="proceed-button auth-mode"
+                onclick="setAuthMode('register')">
+                Register
+            </button>
+
+        </div>
+
+        <form id="authForm" autocomplete="off" novalidate>
+
+            <label for="email">Email</label>
+
+            <input type="email"
+                id="email"
+                placeholder="Enter your registered email"
+                autocomplete="off"
+                required>
+
+            <label for="password">Password</label>
+
+            <input type="password"
+                id="password"
+                placeholder="Enter password"
+                autocomplete="new-password"
+                required>
+
+            <button type="submit"
+                id="authSubmitBtn"
+                class="proceed-button">
+                Login
+            </button>
+
+            <div id="formMessage"
+                class="form-message"
+                role="status"
+                aria-live="polite">
+            </div>
+
+        </form>
+
+        <a class="back-button" onclick="showWelcome()">
+            Back to Home
+        </a>
+
+    </div>
+</section>
+
+
+<!-- DASHBOARD PAGE -->
+
+<section id="dashboardPage">
+
+    <div class="app-shell">
+
+        <aside class="sidebar" id="sidebar"
+            aria-label="Primary Navigation">
+
+            <div class="brand">
+
+                <div class="brand-mark" aria-hidden="true">
+                    BS
+                </div>
+
+                <div>
+                    <div class="brand-name">BridgeSync</div>
+                    <div class="brand-sub">Academia × Industry</div>
+                </div>
+
+            </div>
+
+            <div class="role-card">
+
+                <label for="roleSwitcher" class="role-label">
+                    Active Portal View
+                </label>
+
+                <select id="roleSwitcher" class="role-select">
+                    <option value="student">Student Portal</option>
+                    <option value="academia">Academia & T&P Cell</option>
+                    <option value="industry">Industry Partner</option>
+                </select>
+
+                <div class="active-persona" id="activePersona"></div>
+
+            </div>
+
+            <nav class="nav-menu" id="navMenu"></nav>
+
+            <div class="sidebar-footer">
+
+                <button type="button"
+                    class="btn btn-ghost btn-sm full-width"
+                    id="themeToggleBtn">
+                    Toggle Dark Mode
+                </button>
+
+                <button type="button"
+                    class="btn btn-outline btn-sm full-width"
+                    id="resetDemoBtn">
+                    Reset Demo Data
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div class="main-wrapper">
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                        class="icon-btn mobile-menu-btn"
+                        id="mobileMenuBtn"
+                        aria-label="Toggle Menu">
+                        ☰
+                    </button>
+
+                    <div>
+                        <h1 class="page-title" id="pageTitle">
+                            Skill Mapping & Readiness
+                        </h1>
+
+                        <p class="page-subtitle" id="pageSubtitle">
+                            Align academic competencies with live industry demand
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- TOP RIGHT ACTIONS REMOVED -->
+
+                <div class="topbar-actions"
+                    id="topbarActions"
+                    style="display:none;">
+                </div>
+
+                <!-- LOGOUT AND PROFILE -->
+
+                <div class="topbar-user-actions">
+
+                    <button type="button"
+                        class="logout-button"
+                        onclick="logout()">
+                        Logout
+                    </button>
+
+                    <button type="button"
+                        class="profile-btn"
+                        onclick="openProfile()"
+                        title="My Profile"
+                        aria-label="My Profile">
+
+                        <span id="profileInitial">P</span>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+            <main class="content-area"
+                id="mainContent"
+                tabindex="-1">
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- MY PROFILE PAGE -->
+
+    <div id="profilePage">
+
+        <div class="profile-container">
+
+            <h2>My Profile</h2>
+
+            <form id="profileForm">
+
+                <label for="profileName">Name</label>
+
+                <input type="text"
+                    id="profileName"
+                    placeholder="Enter your name"
+                    required>
+
+                <label for="profileAge">Age</label>
+
+                <input type="number"
+                    id="profileAge"
+                    placeholder="Enter your age"
+                    min="1"
+                    max="120"
+                    required>
+
+                <label for="profileEmail">Email ID</label>
+
+                <input type="email"
+                    id="profileEmail"
+                    placeholder="Enter your email"
+                    required>
+
+                <label for="profilePhone">Phone Number</label>
+
+                <input type="tel"
+                    id="profilePhone"
+                    placeholder="Enter your 10-digit phone number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required>
+
+                <label for="profileGender">Gender</label>
+
+                <select id="profileGender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+
+                <div class="profile-actions">
+
+                    <button type="submit">Save Profile</button>
+
+                    <button type="button" onclick="closeProfile()">
+                        Close
+                    </button>
+
+                </div>
+
+                <p id="profileMessage"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- MODAL -->
+
+    <div class="modal-backdrop hidden"
+        id="modalBackdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle">
+
+        <div class="modal-dialog">
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle">Modal</h2>
+
+                <button type="button"
+                    class="icon-btn"
+                    id="modalCloseBtn"
+                    aria-label="Close modal">
+                    ✕
+                </button>
+
+            </div>
+
+            <div class="modal-body" id="modalBody"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+
+    <div class="toast-container"
+        id="toastContainer"
+        aria-live="polite">
+    </div>
+
+</section>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* STORAGE KEYS */
+
+const STORAGE_KEY = "bridgeSyncUsers";
+const CURRENT_USER_KEY = "bridgeSyncCurrentUser";
+
+let authMode = "login";
+
+
+/* GET USERS */
+
+function getUsers() {
+
+    try {
+        const users = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(users) ? users : [];
+    } catch (error) {
+        console.error(error);
+        return [];
+    }
+}
+
+
+/* GET LOGGED-IN USER */
+
+function getLoggedInUser() {
+
+    try {
+
+        const current = JSON.parse(
+            localStorage.getItem(CURRENT_USER_KEY) || "null"
+        );
+
+        if (!current || !current.email) return null;
+
+        return getUsers().find(function(user) {
+            return user.email.toLowerCase() === current.email.toLowerCase();
+        }) || null;
+
+    } catch (error) {
+        console.error(error);
+        return null;
+    }
+}
+
+
+/* SAVE CURRENT USER */
+
+function setCurrentUser(user) {
+
+    const currentUser = {
+        name: user.name || user.email.split("@")[0],
+        department: user.department || "Student",
+        email: user.email
+    };
+
+    localStorage.setItem(
+        CURRENT_USER_KEY,
+        JSON.stringify(currentUser)
+    );
+}
+
+
+/* UPDATE SIDEBAR NAME AND PROFILE INITIAL */
+
+function updateActivePersona() {
+
+    const user = getLoggedInUser();
+
+    if (!user) return;
+
+    const name = user.name || user.email.split("@")[0];
+    const department = user.department || "Student";
+
+    const persona = document.getElementById("activePersona");
+    const initial = document.getElementById("profileInitial");
+
+    if (persona) {
+        const displayName = name + " · " + department;
+
+        if (persona.textContent !== displayName) {
+            persona.textContent = displayName;
+        }
+    }
+
+    if (initial) {
+        initial.textContent = name.charAt(0).toUpperCase();
+    }
+
+    setCurrentUser(user);
+}
+
+
+/* REMOVE ALL TOP RIGHT ACTIONS */
+
+function removeTopRightName() {
+
+    const actions = document.getElementById("topbarActions");
+
+    if (!actions) return;
+
+    actions.innerHTML = "";
+    actions.style.display = "none";
+}
+
+
+/* PROTECT REGISTERED NAME */
+
+function protectProfileName() {
+
+    updateActivePersona();
+
+    const mainContent = document.getElementById("mainContent");
+
+    if (mainContent && !window.profileNameObserver) {
+
+        window.profileNameObserver = new MutationObserver(function() {
+            updateActivePersona();
+            removeTopRightName();
+        });
+
+        window.profileNameObserver.observe(mainContent, {
+            childList: true,
+            subtree: true,
+            characterData: true
+        });
+    }
+}
+
+
+/* WELCOME PAGE */
+
+function showWelcome() {
+
+    document.getElementById("welcomePage").style.display = "block";
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "none";
+
+    clearAuthForm();
+}
+
+
+/* SHOW LOGIN */
+
+function showLogin() {
+
+    document.getElementById("welcomePage").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+    document.getElementById("dashboardPage").style.display = "none";
+
+    clearAuthForm();
+    setAuthMode("login");
+}
+
+
+/* CLEAR AUTH FORM */
+
+function clearAuthForm() {
+
+    document.getElementById("authForm").reset();
+
+    document.getElementById("formMessage").textContent = "";
+    document.getElementById("formMessage").className = "form-message";
+}
+
+
+/* SWITCH LOGIN AND REGISTER */
+
+function setAuthMode(mode) {
+
+    authMode = mode;
+
+    const isRegister = mode === "register";
+
+    document.getElementById("authSubtitle").textContent =
+        isRegister ? "Create Your Account" : "Login to your account";
+
+    document.getElementById("authSubmitBtn").textContent =
+        isRegister ? "Register" : "Login";
+
+    document.getElementById("loginModeBtn").classList.toggle("active", !isRegister);
+    document.getElementById("registerModeBtn").classList.toggle("active", isRegister);
+
+    clearAuthForm();
+}
+
+
+/* REGISTER USER */
+
+function saveUser(email, password) {
+
+    const users = getUsers();
+
+    const exists = users.some(function(user) {
+        return user.email.toLowerCase() === email;
+    });
+
+    if (exists) return "EXISTS";
+
+    const newUser = {
+        email: email,
+        password: password,
+        name: email.split("@")[0],
+        department: "Student",
+        age: "",
+        phone: "",
+        gender: "",
+        registeredAt: new Date().toISOString()
+    };
+
+    try {
+
+        users.push(newUser);
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+
+        return "SUCCESS";
+
+    } catch (error) {
+
+        console.error(error);
+        return "FAILED";
+    }
+}
+
+
+/* FORM MESSAGE */
+
+function showMessage(message, type) {
+
+    const box = document.getElementById("formMessage");
+
+    box.textContent = message;
+    box.className = "form-message " + type;
+}
+
+
+/* LOGIN AND REGISTER */
+
+document.getElementById("authForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+        showMessage("Please enter your email and password.", "error-message");
+        return;
+    }
+
+    if (!document.getElementById("email").validity.valid) {
+        showMessage("Please enter a valid email address.", "error-message");
+        return;
+    }
+
+    if (password.length < 8) {
+        showMessage("Password must contain at least 8 characters.", "error-message");
+        return;
+    }
+
+    const users = getUsers();
+
+    if (authMode === "register") {
+
+        const result = saveUser(email, password);
+
+        if (result === "EXISTS") {
+            showMessage("This email is already registered. Please login.", "error-message");
+            return;
+        }
+
+        if (result !== "SUCCESS") {
+            showMessage("Registration failed. Please try again.", "error-message");
+            return;
+        }
+
+        const newUser = getUsers().find(function(user) {
+            return user.email.toLowerCase() === email;
+        });
+
+        setCurrentUser(newUser);
+        openDashboard();
+
+        return;
+    }
+
+    const matchedUser = users.find(function(user) {
+        return user.email.toLowerCase() === email &&
+               user.password === password;
+    });
+
+    if (!matchedUser) {
+
+        const emailExists = users.some(function(user) {
+            return user.email.toLowerCase() === email;
+        });
+
+        showMessage(
+            emailExists
+                ? "Incorrect password. Please try again."
+                : "Account not found. Please register first.",
+            "error-message"
+        );
+
+        return;
+    }
+
+    setCurrentUser(matchedUser);
+    openDashboard();
+
+});
+
+
+/* OPEN PROFILE */
+
+function openProfile() {
+
+    const user = getLoggedInUser();
+
+    if (!user) {
+        alert("Please login first.");
+        return;
+    }
+
+    document.getElementById("profileName").value = user.name || "";
+    document.getElementById("profileAge").value = user.age || "";
+    document.getElementById("profileEmail").value = user.email || "";
+    document.getElementById("profilePhone").value = user.phone || "";
+    document.getElementById("profileGender").value = user.gender || "";
+
+    document.getElementById("profileMessage").textContent = "";
+
+    document.getElementById("profilePage").style.display = "flex";
+}
+
+
+/* CLOSE PROFILE */
+
+function closeProfile() {
+    document.getElementById("profilePage").style.display = "none";
+}
+
+
+/* SAVE PROFILE */
+
+document.getElementById("profileForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const currentUser = JSON.parse(
+        localStorage.getItem(CURRENT_USER_KEY) || "null"
+    );
+
+    if (!currentUser) return;
+
+    const name = document.getElementById("profileName").value.trim();
+    const age = document.getElementById("profileAge").value;
+    const email = document.getElementById("profileEmail").value.trim().toLowerCase();
+    const phone = document.getElementById("profilePhone").value.trim();
+    const gender = document.getElementById("profileGender").value;
+
+    if (!name || !age || !email || !phone || !gender) {
+        alert("Please fill all profile details.");
+        return;
+    }
+
+    if (Number(age) < 1 || Number(age) > 120) {
+        alert("Please enter a valid age.");
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert("Enter a valid email address.");
+        return;
+    }
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Enter a valid 10-digit phone number.");
+        return;
+    }
+
+    const users = getUsers();
+
+    const userIndex = users.findIndex(function(user) {
+        return user.email.toLowerCase() === currentUser.email.toLowerCase();
+    });
+
+    if (userIndex === -1) {
+        alert("Account not found.");
+        return;
+    }
+
+    const emailExists = users.some(function(user, index) {
+        return index !== userIndex &&
+               user.email.toLowerCase() === email;
+    });
+
+    if (emailExists) {
+        alert("This email is already registered.");
+        return;
+    }
+
+    users[userIndex].name = name;
+    users[userIndex].age = Number(age);
+    users[userIndex].email = email;
+    users[userIndex].phone = phone;
+    users[userIndex].gender = gender;
+
+    try {
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(users));
+
+        setCurrentUser(users[userIndex]);
+
+        updateActivePersona();
+
+        document.getElementById("profileMessage").textContent =
+            "Profile saved successfully!";
+
+    } catch (error) {
+
+        console.error(error);
+        alert("Unable to save profile. Please try again.");
+    }
+
+});
+
+
+/* OPEN DASHBOARD */
+
+function openDashboard() {
+
+    document.getElementById("welcomePage").style.display = "none";
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "block";
+
+    updateActivePersona();
+    protectProfileName();
+    removeTopRightName();
+
+    initializeDashboard();
+
+    setTimeout(function() {
+        updateActivePersona();
+        removeTopRightName();
+    }, 500);
+
+    setTimeout(function() {
+        updateActivePersona();
+        removeTopRightName();
+    }, 1200);
+}
+
+
+/* LOGOUT */
+
+function logout() {
+
+    localStorage.removeItem(CURRENT_USER_KEY);
+
+    closeProfile();
+    clearAuthForm();
+    showLogin();
+}
+
+
+/* LOAD DASHBOARD FILES */
+
+function initializeDashboard() {
+
+    if (window.dashboardLoaded) {
+        updateActivePersona();
+        removeTopRightName();
+        return;
+    }
+
+    window.dashboardLoaded = true;
+
+    const dataScript = document.createElement("script");
+    dataScript.src = "js/data.js";
+
+    dataScript.onload = function() {
+
+        const engineScript = document.createElement("script");
+        engineScript.src = "js/engine.js";
+
+        engineScript.onload = function() {
+
+            const appScript = document.createElement("script");
+            appScript.src = "js/app.js";
+
+            appScript.onload = function() {
+
+                console.log("BridgeSync Dashboard Loaded Successfully");
+
+                updateActivePersona();
+                protectProfileName();
+                removeTopRightName();
+
+                const topbarActions = document.getElementById("topbarActions");
+
+                if (topbarActions && !window.topbarObserver) {
+
+                    window.topbarObserver = new MutationObserver(function() {
+                        removeTopRightName();
+                    });
+
+                    window.topbarObserver.observe(topbarActions, {
+                        childList: true,
+                        subtree: true
+                    });
+                }
+
+            };
+
+            appScript.onerror = function() {
+                window.dashboardLoaded = false;
+                alert("Unable to load js/app.js. Check the file.");
+            };
+
+            document.body.appendChild(appScript);
+
+        };
+
+        engineScript.onerror = function() {
+            window.dashboardLoaded = false;
+            alert("Unable to load js/engine.js. Check the file.");
+        };
+
+        document.body.appendChild(engineScript);
+
+    };
+
+    dataScript.onerror = function() {
+        window.dashboardLoaded = false;
+        alert("Unable to load js/data.js. Check the file.");
+    };
+
+    document.body.appendChild(dataScript);
+}
+
+
+/* START */
+
+console.log("BridgeSync is ready.");
+console.log("Registered Accounts:", getUsers());
+
+</script>
+
+</body>
+</html>
